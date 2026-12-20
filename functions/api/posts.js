@@ -16,7 +16,7 @@ function computeMeta(content, excerpt) {
   return { readTime, ex };
 }
 async function listAll(db) {
-  const { results } = await db.prepare("SELECT id, title, tag, date, read_time AS read, excerpt, content, quote FROM posts ORDER BY date DESC, id DESC").all();
+  const { results } = await db.prepare("SELECT id, title, tag, date, read_time AS read, excerpt, content, quote, COALESCE(likes, 0) AS likes FROM posts ORDER BY date DESC, id DESC").all();
   return results || [];
 }
 export async function onRequestGet({ env }) {
