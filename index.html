@@ -187,7 +187,10 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 140ms ease-out, color 140ms ease-out;
     }
+
+    .btn-ghost.copied { border-color: var(--accent); color: var(--accent); }
 
     .btn-danger {
       appearance: none;
@@ -204,16 +207,76 @@
       white-space: nowrap;
     }
 
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
     .nav-tabs {
       display: flex;
       gap: 20px;
       overflow-x: auto;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 24px;
+      flex: 1 1 auto;
+      min-width: 0;
       scrollbar-width: none;
     }
 
     .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 1 215px;
+      min-width: 150px;
+      height: 34px;
+      padding: 0 2px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--faint);
+      transition: border-color 140ms ease-out, color 140ms ease-out;
+    }
+
+    .search-box:focus-within { border-bottom-color: var(--accent); color: var(--accent); }
+    .search-icon { flex: none; }
+
+    .search-input {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+    }
+
+    .search-input::placeholder { color: var(--faint); }
+    .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+    .search-clear {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--faint);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 2px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .search-clear:hover { color: var(--ink); }
+
+    @media (max-width: 560px) {
+      .nav-bar { flex-wrap: wrap; gap: 0; }
+      .nav-tabs { flex: 1 1 100%; }
+      .search-box { flex: 1 1 100%; margin-bottom: 12px; }
+    }
 
     .tab-btn {
       appearance: none;
@@ -365,6 +428,70 @@
       line-height: 1.75;
     }
 
+    .article-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .like-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease-out, border-color 140ms ease-out, background 140ms ease-out, color 140ms ease-out;
+    }
+
+    .like-btn:active { transform: scale(0.97); }
+    .like-btn:disabled { opacity: 0.45; cursor: default; }
+    .like-btn.liked { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .like-status { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+    .article-nav {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .post-nav-btn {
+      appearance: none;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 48%;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 140ms ease-out, color 140ms ease-out;
+    }
+
+    .post-nav-btn.next { margin-left: auto; }
+    .post-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .post-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
     .studio-panel { background: var(--surface); padding: 22px 20px; border-radius: 4px; }
     .field-group { margin-bottom: 18px; }
     .field-label {
@@ -415,12 +542,87 @@
 
     .status-msg { margin: 10px 0 0; font-size: 13px; color: var(--danger); min-height: 20px; }
 
-    .about-box {
-      padding: 24px 22px;
+    .about-card {
+      padding: 28px 24px 26px;
       background: var(--surface);
       border-left: 3px solid var(--accent);
       border-radius: 4px;
     }
+
+    .about-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .about-title {
+      margin: 0 0 18px;
+      font-size: clamp(22px, 4.8vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .about-divider { width: 48px; height: 2px; background: var(--accent); margin: 0 0 20px; }
+    .about-text { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .about-links { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+
+    .about-links-label {
+      font-size: 11px;
+      color: var(--faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .friend-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .friend-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--ground);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+    }
+
+    .friend-link:hover { border-color: var(--accent); color: var(--accent); }
+    .friend-link:active { transform: scale(0.97); }
+    .friend-arrow { font-size: 12px; color: var(--faint); }
+    .friend-link:hover .friend-arrow { color: var(--accent); }
+
+    .about-posts-head {
+      margin: 28px 0 0;
+      padding: 0 4px 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .search-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 0 4px 14px;
+    }
+
+    .search-summary .search-label { color: var(--accent); }
+    .card-likes { color: var(--accent); }
 
     .empty-tip { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 14px; }
 
@@ -456,14 +658,21 @@
         </div>
       </header>
 
-      <nav class="nav-tabs" aria-label="分类">
-        <button class="tab-btn active" data-cat="全部">全部</button>
-        <button class="tab-btn" data-cat="技术">技术</button>
-        <button class="tab-btn" data-cat="音乐">音乐</button>
-        <button class="tab-btn" data-cat="随笔">随笔</button>
-        <button class="tab-btn" data-cat="日常">日常</button>
-        <button class="tab-btn" data-cat="关于">关于</button>
-      </nav>
+      <div class="nav-bar">
+        <nav class="nav-tabs" aria-label="分类">
+          <button class="tab-btn active" data-cat="全部">全部</button>
+          <button class="tab-btn" data-cat="技术">技术</button>
+          <button class="tab-btn" data-cat="音乐">音乐</button>
+          <button class="tab-btn" data-cat="随笔">随笔</button>
+          <button class="tab-btn" data-cat="日常">日常</button>
+          <button class="tab-btn" data-cat="关于">关于</button>
+        </nav>
+        <div class="search-box" role="search">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="searchInput" class="search-input sans" type="search" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off" />
+          <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+        </div>
+      </div>
 
       <main id="listContainer"><div class="empty-tip sans">正在调频加载中…</div></main>
     </div>
@@ -486,6 +695,15 @@
         <div class="article-divider"></div>
         <div id="artBody" class="article-body"></div>
       </article>
+      <div class="article-actions">
+        <button id="likeBtn" class="like-btn" type="button" aria-pressed="false">♥ 喜欢 (0)</button>
+        <button id="copyLinkBtn" class="btn-ghost" type="button">复制链接</button>
+        <span id="likeStatus" class="like-status sans" aria-live="polite"></span>
+      </div>
+      <nav class="article-nav" aria-label="文章导航">
+        <button id="prevPostBtn" class="post-nav-btn prev" type="button">← 上一篇</button>
+        <button id="nextPostBtn" class="post-nav-btn next" type="button">下一篇 →</button>
+      </nav>
     </div>
 
     <div id="editorView" class="view">
@@ -511,6 +729,7 @@
             <button type="button" class="tag-option" data-tag="技术">技术</button>
             <button type="button" class="tag-option" data-tag="音乐">音乐</button>
             <button type="button" class="tag-option" data-tag="日常">日常</button>
+            <button type="button" class="tag-option" data-tag="关于">关于</button>
           </div>
         </div>
 
@@ -547,6 +766,7 @@
     let editingPostId = null;
     let selectedTag = "随笔";
     let deleteArmed = false;
+    let copyTimer = null;
 
     const SECRET_KEY = "shenye_admin_secret";
     const homeView = document.getElementById("homeView");
@@ -559,6 +779,13 @@
     const savePostBtn = document.getElementById("savePostBtn");
     const editorStatus = document.getElementById("editorStatus");
     const adminSecretInput = document.getElementById("adminSecretInput");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const likeBtn = document.getElementById("likeBtn");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const likeStatus = document.getElementById("likeStatus");
+    const prevPostBtn = document.getElementById("prevPostBtn");
+    const nextPostBtn = document.getElementById("nextPostBtn");
 
     const SITE_TITLE = "深夜频段 · BY K";
     const SITE_NAME = "深夜频段";
@@ -591,24 +818,96 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderList() {
-      if (currentCat === "关于") {
-        listContainer.innerHTML = `
-          <div class="about-box">
-            <h2 style="margin:0 0 12px;font-size:22px;">关于深夜频段</h2>
-            <p class="sans" style="margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.8;">你好，我是 K。这里用来记录深夜的技术折腾、循环的音乐，以及一些安静的日常片段。</p>
-            <p class="sans" style="margin:0;color:var(--muted);font-size:15px;line-height:1.8;">全站运行在独立的云端数据库上，任何设备都能随时打开阅读。</p>
+    function likeCount(post) {
+      return Number(post && post.likes) || 0;
+    }
+
+    function updateCardLikes(id, likes) {
+      listContainer.querySelectorAll(`[data-like-id="${id}"]`).forEach(el => {
+        el.textContent = `♥ ${likes}`;
+      });
+    }
+
+    function aboutCardHtml() {
+      return `
+        <section class="about-card">
+          <div class="about-kicker mono"><span class="freq-dot"></span><span>ABOUT · FM 00.4 · BY K</span></div>
+          <h2 class="about-title">关于深夜频段 · BY K</h2>
+          <div class="about-divider"></div>
+          <p class="about-text sans">你好，我是 K。欢迎调到深夜频段——一档写在网页上的深夜电台，记录写代码、听音乐，还有深夜里值得留下的片段。</p>
+          <p class="about-text sans">这里没有算法和推送，全站跑在独立的云端数据库上，任何设备都能随时打开阅读。</p>
+          <div class="about-links">
+            <div class="about-links-label mono">FRIEND LINKS · 友链与订阅</div>
+            <div class="friend-links">
+              <a class="friend-link" href="https://music.samoye.bond" target="_blank" rel="noopener noreferrer">🎧 萨摩耶音乐站<span class="friend-arrow">↗</span></a>
+              <a class="friend-link" href="/rss.xml" target="_blank" rel="noopener">📡 RSS 订阅<span class="friend-arrow">↗</span></a>
+            </div>
           </div>
-        `;
+        </section>
+      `;
+    }
+
+    function renderIndexItems(items, startNum = 1) {
+      return `<div class="index-list">${items.map((p, idx) => `
+        <button class="index-item" data-id="${p.id}">
+          <span class="index-num mono">${String(startNum + idx).padStart(2, "0")}</span>
+          <div>
+            <div class="index-meta mono">
+              <span class="index-tag sans">${escapeHtml(p.tag)}</span>
+              <span>${escapeHtml(p.date)}</span>
+              <span>· ${escapeHtml(p.read)}</span>
+              <span class="card-likes" data-like-id="${p.id}">♥ ${likeCount(p)}</span>
+            </div>
+            <h3 class="index-title">${escapeHtml(p.title)}</h3>
+            <p class="index-excerpt">${escapeHtml(p.excerpt)}</p>
+          </div>
+        </button>
+      `).join("")}</div>`;
+    }
+
+    function bindCardClicks() {
+      listContainer.querySelectorAll("[data-id]").forEach(btn => {
+        btn.addEventListener("click", () => openPost(Number(btn.dataset.id)));
+      });
+    }
+
+    function renderList() {
+      const rawQuery = searchInput.value.trim();
+      const q = rawQuery.toLowerCase();
+      searchClear.hidden = !rawQuery;
+
+      if (currentCat === "关于" && !q) {
+        const aboutPosts = POSTS.filter(p => p.tag === "关于");
+        listContainer.innerHTML = aboutCardHtml() +
+          (aboutPosts.length
+            ? `<div class="about-posts-head mono">关于 · 文章</div>` + renderIndexItems(aboutPosts, 1)
+            : "");
+        bindCardClicks();
         return;
       }
 
-      const items = currentCat === "全部"
-        ? POSTS
+      let items = currentCat === "全部"
+        ? POSTS.slice()
         : POSTS.filter(p => p.tag === currentCat);
 
+      if (q) {
+        items = items.filter(p =>
+          [p.title, p.tag, p.excerpt, p.content].some(v => String(v || "").toLowerCase().includes(q))
+        );
+      }
+
       if (!items.length) {
-        listContainer.innerHTML = `<div class="empty-tip sans">这个频道还没有文章，点右上角「写文章」录第一期吧～</div>`;
+        listContainer.innerHTML = q
+          ? `<div class="empty-tip sans">没有找到和「${escapeHtml(rawQuery)}」相关的文章，换个关键词试试～</div>`
+          : `<div class="empty-tip sans">这个频道还没有文章，点右上角「写文章」录第一期吧～</div>`;
+        return;
+      }
+
+      if (q) {
+        listContainer.innerHTML =
+          `<div class="search-summary mono"><span class="search-label">SEARCH</span><span>“${escapeHtml(rawQuery)}” · ${items.length} 篇</span></div>` +
+          renderIndexItems(items, 1);
+        bindCardClicks();
         return;
       }
 
@@ -620,32 +919,33 @@
           <p class="lead-excerpt">${escapeHtml(lead.excerpt)}</p>
           <div class="lead-foot mono">
             <span>${escapeHtml(lead.date)} · ${escapeHtml(lead.read)}</span>
-            <span>READ →</span>
+            <span><span class="card-likes" data-like-id="${lead.id}">♥ ${likeCount(lead)}</span> · READ →</span>
           </div>
         </button>
       `;
 
-      const restHtml = rest.length
-        ? `<div class="index-list">${rest.map((p, idx) => `
-            <button class="index-item" data-id="${p.id}">
-              <span class="index-num mono">${String(idx + 2).padStart(2, "0")}</span>
-              <div>
-                <div class="index-meta mono">
-                  <span class="index-tag sans">${escapeHtml(p.tag)}</span>
-                  <span>${escapeHtml(p.date)}</span>
-                  <span>· ${escapeHtml(p.read)}</span>
-                </div>
-                <h3 class="index-title">${escapeHtml(p.title)}</h3>
-                <p class="index-excerpt">${escapeHtml(p.excerpt)}</p>
-              </div>
-            </button>
-          `).join("")}</div>`
-        : "";
+      listContainer.innerHTML = leadHtml + (rest.length ? renderIndexItems(rest, 2) : "");
+      bindCardClicks();
+    }
 
-      listContainer.innerHTML = leadHtml + restHtml;
-      listContainer.querySelectorAll("[data-id]").forEach(btn => {
-        btn.addEventListener("click", () => openPost(Number(btn.dataset.id)));
-      });
+    function hasLiked(id) {
+      try { return localStorage.getItem(`shenye_liked_${id}`) === "1"; } catch (_) { return false; }
+    }
+
+    function markLiked(id) {
+      try { localStorage.setItem(`shenye_liked_${id}`, "1"); } catch (_) {}
+    }
+
+    function updateArticleNav(id) {
+      const idx = POSTS.findIndex(p => p.id === id);
+      const older = idx >= 0 && idx < POSTS.length - 1 ? POSTS[idx + 1] : null;
+      const newer = idx > 0 ? POSTS[idx - 1] : null;
+      prevPostBtn.disabled = !older;
+      nextPostBtn.disabled = !newer;
+      prevPostBtn.dataset.targetId = older ? older.id : "";
+      nextPostBtn.dataset.targetId = newer ? newer.id : "";
+      prevPostBtn.title = older ? `上一篇：${older.title}` : "已经是最早的一篇了";
+      nextPostBtn.title = newer ? `下一篇：${newer.title}` : "已经是最新的一篇了";
     }
 
     function openPost(id) {
@@ -664,6 +964,19 @@
       const quoteHtml = post.quote ? `<blockquote>${escapeHtml(post.quote)}</blockquote>` : "";
       document.getElementById("artBody").innerHTML =
         paras.map(t => `<p>${escapeHtml(t)}</p>`).join("") + quoteHtml;
+
+      const liked = hasLiked(post.id);
+      likeBtn.textContent = `♥ 喜欢 (${likeCount(post)})`;
+      likeBtn.classList.toggle("liked", liked);
+      likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+      likeBtn.disabled = false;
+      likeStatus.textContent = liked ? "已喜欢" : "";
+
+      if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
+      copyLinkBtn.textContent = "复制链接";
+      copyLinkBtn.classList.remove("copied");
+
+      updateArticleNav(post.id);
 
       document.title = `${post.title} · ${SITE_NAME}`;
       setPostParam(post.id);
@@ -805,6 +1118,91 @@
         btn.classList.add("active");
         selectedTag = btn.dataset.tag;
       });
+    });
+
+    searchInput.addEventListener("input", renderList);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && searchInput.value) {
+        searchInput.value = "";
+        renderList();
+      }
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      renderList();
+      searchInput.focus();
+    });
+
+    likeBtn.addEventListener("click", async () => {
+      const post = POSTS.find(p => p.id === activePostId);
+      if (!post) return;
+      if (hasLiked(post.id)) {
+        likeStatus.textContent = "已经喜欢过这篇啦";
+        return;
+      }
+      likeBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/like?id=${post.id}`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          likeStatus.textContent = data.error || "喜欢失败，请稍后再试";
+          return;
+        }
+        post.likes = Number(data.likes) || 0;
+        markLiked(post.id);
+        likeBtn.textContent = `♥ 喜欢 (${post.likes})`;
+        likeBtn.classList.add("liked");
+        likeBtn.setAttribute("aria-pressed", "true");
+        likeStatus.textContent = "已喜欢 · 谢谢收听";
+        updateCardLikes(post.id, post.likes);
+      } catch (_) {
+        likeStatus.textContent = "网络开了个小差，请再试一次";
+      } finally {
+        likeBtn.disabled = false;
+      }
+    });
+
+    copyLinkBtn.addEventListener("click", async () => {
+      const post = POSTS.find(p => p.id === activePostId);
+      if (!post) return;
+      const shareUrl = `https://shenye-fm.pages.dev/?post=${post.id}`;
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = shareUrl;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) { copied = false; }
+      }
+      copyLinkBtn.textContent = copied ? "已复制" : "复制失败";
+      copyLinkBtn.classList.toggle("copied", copied);
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyLinkBtn.textContent = "复制链接";
+        copyLinkBtn.classList.remove("copied");
+        copyTimer = null;
+      }, 1800);
+    });
+
+    prevPostBtn.addEventListener("click", () => {
+      const target = Number(prevPostBtn.dataset.targetId);
+      if (target) openPost(target);
+    });
+    nextPostBtn.addEventListener("click", () => {
+      const target = Number(nextPostBtn.dataset.targetId);
+      if (target) openPost(target);
     });
 
     refreshPosts().then(() => {
