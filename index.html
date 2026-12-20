@@ -5,6 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>深夜频段 · BY K</title>
   <meta name="description" content="写点代码、音乐，和深夜里值得留下的片段。" />
+  <meta name="keywords" content="深夜频段, 个人博客, K, 技术, 音乐, 随笔, 日常, 深夜电台" />
+  <meta name="author" content="K" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://shenye-fm.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="深夜频段 · BY K" />
+  <meta property="og:description" content="写点代码、音乐，和深夜里值得留下的片段。" />
+  <meta property="og:url" content="https://shenye-fm.pages.dev/" />
+  <meta property="og:site_name" content="深夜频段" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="深夜频段 · BY K" />
+  <meta name="twitter:description" content="写点代码、音乐，和深夜里值得留下的片段。" />
+  <link rel="alternate" type="application/rss+xml" title="深夜频段 RSS" href="/rss.xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "深夜频段 · BY K",
+    "alternateName": "深夜频段",
+    "description": "写点代码、音乐，和深夜里值得留下的片段。",
+    "url": "https://shenye-fm.pages.dev/",
+    "inLanguage": "zh-CN",
+    "author": {
+      "@type": "Person",
+      "name": "K"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "K"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -528,10 +560,26 @@
     const editorStatus = document.getElementById("editorStatus");
     const adminSecretInput = document.getElementById("adminSecretInput");
 
+    const SITE_TITLE = "深夜频段 · BY K";
+    const SITE_NAME = "深夜频段";
+
+    function setPostParam(id) {
+      const url = new URL(window.location.href);
+      if (id == null) url.searchParams.delete("post");
+      else url.searchParams.set("post", String(id));
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
     function showView(name) {
       homeView.classList.toggle("open", name === "home");
       articleView.classList.toggle("open", name === "article");
       editorView.classList.toggle("open", name === "editor");
+      if (name === "home") {
+        document.title = SITE_TITLE;
+        setPostParam(null);
+      } else if (name === "editor") {
+        document.title = `写文章 · ${SITE_NAME}`;
+      }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -612,11 +660,13 @@
       document.getElementById("artRead").textContent = "· " + post.read;
       document.getElementById("artTitle").textContent = post.title;
 
-      const paras = String(post.content || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const paras = String(post.content || "").replace(/\\n/g, "\n").split(/\n+/).map(s => s.trim()).filter(Boolean);
       const quoteHtml = post.quote ? `<blockquote>${escapeHtml(post.quote)}</blockquote>` : "";
       document.getElementById("artBody").innerHTML =
         paras.map(t => `<p>${escapeHtml(t)}</p>`).join("") + quoteHtml;
 
+      document.title = `${post.title} · ${SITE_NAME}`;
+      setPostParam(post.id);
       showView("article");
     }
 
@@ -757,7 +807,13 @@
       });
     });
 
-    refreshPosts();
+    refreshPosts().then(() => {
+      const postParam = new URLSearchParams(window.location.search).get("post");
+      if (postParam) {
+        const id = Number(postParam);
+        if (Number.isInteger(id) && id > 0) openPost(id);
+      }
+    });
   </script>
 </body>
 </html>
