@@ -8,11 +8,11 @@
   <meta name="keywords" content="深夜频段, 个人博客, K, 技术, 音乐, 随笔, 日常, 深夜电台" />
   <meta name="author" content="K" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://shenye-fm.pages.dev/" />
+  <link rel="canonical" href="https://shenye.indevs.in/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="深夜频段 · BY K" />
   <meta property="og:description" content="写点代码、音乐，和深夜里值得留下的片段。" />
-  <meta property="og:url" content="https://shenye-fm.pages.dev/" />
+  <meta property="og:url" content="https://shenye.indevs.in/" />
   <meta property="og:site_name" content="深夜频段" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="深夜频段 · BY K" />
@@ -25,7 +25,7 @@
     "name": "深夜频段 · BY K",
     "alternateName": "深夜频段",
     "description": "写点代码、音乐，和深夜里值得留下的片段。",
-    "url": "https://shenye-fm.pages.dev/",
+    "url": "https://shenye.indevs.in/",
     "inLanguage": "zh-CN",
     "author": {
       "@type": "Person",
@@ -412,7 +412,6 @@
       flex-wrap: wrap;
     }
 
-    .toolbar-right { display: flex; gap: 8px; }
     .article-wrap { padding: 4px 0 16px; }
     .article-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
     .article-title { margin: 0 0 22px; font-size: clamp(24px, 5.5vw, 32px); font-weight: 700; line-height: 1.28; }
@@ -654,7 +653,6 @@
             <h1 class="site-title">深夜频段</h1>
             <p class="site-sub">写点代码、音乐，和深夜里值得留下的片段。</p>
           </div>
-          <button id="newPostBtn" class="btn-write">写文章</button>
         </div>
       </header>
 
@@ -680,10 +678,6 @@
     <div id="articleView" class="view">
       <div class="toolbar">
         <button id="backFromArticleBtn" class="btn-ghost">← 返回目录</button>
-        <div class="toolbar-right">
-          <button id="editPostBtn" class="btn-ghost">编辑</button>
-          <button id="deletePostBtn" class="btn-danger">删除</button>
-        </div>
       </div>
       <article class="article-wrap">
         <div class="article-meta mono">
@@ -706,46 +700,6 @@
       </nav>
     </div>
 
-    <div id="editorView" class="view">
-      <div class="toolbar">
-        <button id="cancelEditBtn" class="btn-ghost">取消</button>
-        <button id="savePostBtn" class="btn-write">发布文章</button>
-      </div>
-      <div class="studio-panel">
-        <div class="field-group">
-          <label class="field-label" for="adminSecretInput">站长口令（仅站长本人保存一次即可）</label>
-          <input id="adminSecretInput" class="input" type="password" placeholder="输入部署时设置的 ADMIN_SECRET" />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="postTitleInput">文章标题</label>
-          <input id="postTitleInput" class="input" type="text" placeholder="写个有画面感的标题…" />
-        </div>
-
-        <div class="field-group">
-          <span class="field-label">频道分类</span>
-          <div id="tagPicker" class="tag-picker">
-            <button type="button" class="tag-option active" data-tag="随笔">随笔</button>
-            <button type="button" class="tag-option" data-tag="技术">技术</button>
-            <button type="button" class="tag-option" data-tag="音乐">音乐</button>
-            <button type="button" class="tag-option" data-tag="日常">日常</button>
-            <button type="button" class="tag-option" data-tag="关于">关于</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="postContentInput">正文（空一行自动分段）</label>
-          <textarea id="postContentInput" class="textarea" placeholder="深夜电台正在录音…"></textarea>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="postQuoteInput">文末金句（可选）</label>
-          <input id="postQuoteInput" class="input" type="text" placeholder="留空则不显示引用块" />
-        </div>
-
-        <p id="editorStatus" class="status-msg sans"></p>
-      </div>
-    </div>
 
     <footer class="mono">
       <span>© 2026 K · 深夜频段</span>
@@ -763,22 +717,12 @@
     let POSTS = [];
     let currentCat = "全部";
     let activePostId = null;
-    let editingPostId = null;
-    let selectedTag = "随笔";
-    let deleteArmed = false;
     let copyTimer = null;
 
-    const SECRET_KEY = "shenye_admin_secret";
     const homeView = document.getElementById("homeView");
     const articleView = document.getElementById("articleView");
-    const editorView = document.getElementById("editorView");
     const listContainer = document.getElementById("listContainer");
     const tabBtns = document.querySelectorAll(".nav-tabs .tab-btn");
-    const tagButtons = document.querySelectorAll("#tagPicker .tag-option");
-    const deletePostBtn = document.getElementById("deletePostBtn");
-    const savePostBtn = document.getElementById("savePostBtn");
-    const editorStatus = document.getElementById("editorStatus");
-    const adminSecretInput = document.getElementById("adminSecretInput");
     const searchInput = document.getElementById("searchInput");
     const searchClear = document.getElementById("searchClear");
     const likeBtn = document.getElementById("likeBtn");
@@ -800,12 +744,9 @@
     function showView(name) {
       homeView.classList.toggle("open", name === "home");
       articleView.classList.toggle("open", name === "article");
-      editorView.classList.toggle("open", name === "editor");
       if (name === "home") {
         document.title = SITE_TITLE;
         setPostParam(null);
-      } else if (name === "editor") {
-        document.title = `写文章 · ${SITE_NAME}`;
       }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -899,7 +840,7 @@
       if (!items.length) {
         listContainer.innerHTML = q
           ? `<div class="empty-tip sans">没有找到和「${escapeHtml(rawQuery)}」相关的文章，换个关键词试试～</div>`
-          : `<div class="empty-tip sans">这个频道还没有文章，点右上角「写文章」录第一期吧～</div>`;
+          : `<div class="empty-tip sans">这个频道还没有文章，敬请期待～</div>`;
         return;
       }
 
@@ -952,8 +893,6 @@
       const post = POSTS.find(p => p.id === id);
       if (!post) return;
       activePostId = id;
-      deleteArmed = false;
-      deletePostBtn.textContent = "删除";
 
       document.getElementById("artTag").textContent = post.tag;
       document.getElementById("artDate").textContent = post.date;
@@ -983,18 +922,6 @@
       showView("article");
     }
 
-    function openEditor(post = null) {
-      editingPostId = post ? post.id : null;
-      adminSecretInput.value = localStorage.getItem(SECRET_KEY) || "";
-      document.getElementById("postTitleInput").value = post ? post.title : "";
-      document.getElementById("postContentInput").value = post ? post.content : "";
-      document.getElementById("postQuoteInput").value = post ? (post.quote || "") : "";
-      selectedTag = post ? post.tag : "随笔";
-      tagButtons.forEach(b => b.classList.toggle("active", b.dataset.tag === selectedTag));
-      savePostBtn.textContent = post ? "保存修改" : "发布文章";
-      editorStatus.textContent = "";
-      showView("editor");
-    }
 
     async function refreshPosts() {
       try {
@@ -1011,97 +938,7 @@
       }
     }
 
-    document.getElementById("newPostBtn").addEventListener("click", () => openEditor(null));
     document.getElementById("backFromArticleBtn").addEventListener("click", () => showView("home"));
-    document.getElementById("cancelEditBtn").addEventListener("click", () => {
-      if (editingPostId) openPost(editingPostId);
-      else showView("home");
-    });
-
-    document.getElementById("editPostBtn").addEventListener("click", () => {
-      const post = POSTS.find(p => p.id === activePostId);
-      if (post) openEditor(post);
-    });
-
-    deletePostBtn.addEventListener("click", async () => {
-      const secret = localStorage.getItem(SECRET_KEY) || "";
-      if (!secret) {
-        openEditor(POSTS.find(p => p.id === activePostId));
-        editorStatus.textContent = "请先填入站长口令再执行删除操作";
-        return;
-      }
-      if (!deleteArmed) {
-        deleteArmed = true;
-        deletePostBtn.textContent = "确认删除";
-        return;
-      }
-      deletePostBtn.disabled = true;
-      try {
-        const res = await fetch(`/api/posts?id=${activePostId}`, {
-          method: "DELETE",
-          headers: { "Authorization": `Bearer ${secret}` }
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          deleteArmed = false;
-          deletePostBtn.textContent = data.error || "删除失败";
-        } else {
-          POSTS = data.posts || [];
-          renderList();
-          showView("home");
-        }
-      } catch (_) {
-        deleteArmed = false;
-        deletePostBtn.textContent = "删除";
-      } finally {
-        deletePostBtn.disabled = false;
-      }
-    });
-
-    savePostBtn.addEventListener("click", async () => {
-      const secret = adminSecretInput.value.trim();
-      const title = document.getElementById("postTitleInput").value.trim();
-      const content = document.getElementById("postContentInput").value.trim();
-      const quote = document.getElementById("postQuoteInput").value.trim();
-
-      if (!secret) {
-        editorStatus.textContent = "请填写站长口令";
-        return;
-      }
-      if (!title || !content) {
-        editorStatus.textContent = "请先填好标题和正文内容哦";
-        return;
-      }
-
-      localStorage.setItem(SECRET_KEY, secret);
-      savePostBtn.disabled = true;
-      editorStatus.textContent = "";
-      try {
-        const url = editingPostId ? `/api/posts?id=${editingPostId}` : "/api/posts";
-        const method = editingPostId ? "PUT" : "POST";
-        const res = await fetch(url, {
-          method,
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${secret}`
-          },
-          body: JSON.stringify({ title, tag: selectedTag, content, quote })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          editorStatus.textContent = data.error || "保存失败，请检查站长口令";
-          return;
-        }
-        POSTS = data.posts || [];
-        renderList();
-        if (editingPostId) openPost(editingPostId);
-        else showView("home");
-      } catch (_) {
-        editorStatus.textContent = "网络开了个小差，请再试一次";
-      } finally {
-        savePostBtn.disabled = false;
-      }
-    });
 
     tabBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1112,13 +949,6 @@
       });
     });
 
-    tagButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        tagButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedTag = btn.dataset.tag;
-      });
-    });
 
     searchInput.addEventListener("input", renderList);
     searchInput.addEventListener("keydown", (e) => {
@@ -1165,7 +995,7 @@
     copyLinkBtn.addEventListener("click", async () => {
       const post = POSTS.find(p => p.id === activePostId);
       if (!post) return;
-      const shareUrl = `https://shenye-fm.pages.dev/?post=${post.id}`;
+      const shareUrl = `https://shenye.indevs.in/?post=${post.id}`;
       let copied = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
