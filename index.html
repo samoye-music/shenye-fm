@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>深夜频段 · BY K</title>
+  <meta name="description" content="写点代码、音乐，和深夜里值得留下的片段。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ground: #F4F1EA;
+      --surface: #ECE8DF;
+      --ink: #141311;
+      --muted: #656058;
+      --faint: #9B958B;
+      --rule: rgba(20, 19, 17, 0.12);
+      --accent: #B87333;
+      --accent-soft: rgba(184, 115, 51, 0.12);
+      --danger: #B42318;
+      --btn-bg: #141311;
+      --btn-ink: #F4F1EA;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #0C0D10;
+        --surface: #15171C;
+        --ink: #EAE6DF;
+        --muted: #9D988E;
+        --faint: #646058;
+        --rule: rgba(234, 230, 223, 0.11);
+        --accent: #D89B56;
+        --accent-soft: rgba(216, 155, 86, 0.14);
+        --danger: #F97066;
+        --btn-bg: #EAE6DF;
+        --btn-ink: #0C0D10;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "PingFang SC", serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 28px 20px 32px;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .freq-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+    }
+
+    .freq-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .masthead-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: "Bodoni Moda", "Noto Serif SC", serif;
+      font-size: clamp(32px, 7vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .site-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+
+    .btn-write {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease-out, opacity 140ms ease-out;
+    }
+
+    .btn-write:active { transform: scale(0.97); }
+    .btn-write:disabled { opacity: 0.45; cursor: default; }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-danger {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--danger);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .tab-btn.active { color: var(--ink); font-weight: 600; }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .lead-story {
+      appearance: none;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      text-align: left;
+      padding: 26px 24px;
+      border-radius: 4px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      display: block;
+      margin-bottom: 26px;
+    }
+
+    .lead-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .lead-title {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 4.8vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .lead-excerpt {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      line-height: 1.65;
+    }
+
+    .lead-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    .index-list { display: flex; flex-direction: column; }
+
+    .index-item {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--ink);
+      width: 100%;
+      text-align: left;
+      padding: 20px 4px;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .index-item:first-child { border-top: 1px solid var(--rule); }
+    .index-num { font-size: 13px; color: var(--accent); padding-top: 4px; }
+
+    .index-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--faint);
+      margin-bottom: 6px;
+    }
+
+    .index-tag {
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 1px 8px;
+      border-radius: 3px;
+    }
+
+    .index-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.38; }
+    .index-excerpt {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      line-height: 1.55;
+    }
+
+    .view { display: none; }
+    .view.open { display: block; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-right { display: flex; gap: 8px; }
+    .article-wrap { padding: 4px 0 16px; }
+    .article-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .article-title { margin: 0 0 22px; font-size: clamp(24px, 5.5vw, 32px); font-weight: 700; line-height: 1.28; }
+    .article-divider { width: 48px; height: 2px; background: var(--accent); margin: 0 0 26px; }
+    .article-body p { margin: 0 0 20px; font-size: 16px; line-height: 1.9; }
+    .article-body blockquote {
+      margin: 28px 0;
+      padding: 16px 20px;
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .studio-panel { background: var(--surface); padding: 22px 20px; border-radius: 4px; }
+    .field-group { margin-bottom: 18px; }
+    .field-label {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .input, .textarea {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--rule);
+      background: var(--ground);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { min-height: 220px; resize: vertical; line-height: 1.75; }
+    .tag-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tag-option {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--ground);
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 13px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tag-option.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .status-msg { margin: 10px 0 0; font-size: 13px; color: var(--danger); min-height: 20px; }
+
+    .about-box {
+      padding: 24px 22px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    .empty-tip { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 14px; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="homeView" class="view open">
+      <header class="masthead">
+        <div class="masthead-top mono">
+          <span class="freq-badge">
+            <span class="freq-dot"></span>
+            FM 00.4 · LATE NIGHT EDITION
+          </span>
+          <span>BY K</span>
+        </div>
+        <div class="masthead-main">
+          <div>
+            <h1 class="site-title">深夜频段</h1>
+            <p class="site-sub">写点代码、音乐，和深夜里值得留下的片段。</p>
+          </div>
+          <button id="newPostBtn" class="btn-write">写文章</button>
+        </div>
+      </header>
+
+      <nav class="nav-tabs" aria-label="分类">
+        <button class="tab-btn active" data-cat="全部">全部</button>
+        <button class="tab-btn" data-cat="技术">技术</button>
+        <button class="tab-btn" data-cat="音乐">音乐</button>
+        <button class="tab-btn" data-cat="随笔">随笔</button>
+        <button class="tab-btn" data-cat="日常">日常</button>
+        <button class="tab-btn" data-cat="关于">关于</button>
+      </nav>
+
+      <main id="listContainer"><div class="empty-tip sans">正在调频加载中…</div></main>
+    </div>
+
+    <div id="articleView" class="view">
+      <div class="toolbar">
+        <button id="backFromArticleBtn" class="btn-ghost">← 返回目录</button>
+        <div class="toolbar-right">
+          <button id="editPostBtn" class="btn-ghost">编辑</button>
+          <button id="deletePostBtn" class="btn-danger">删除</button>
+        </div>
+      </div>
+      <article class="article-wrap">
+        <div class="article-meta mono">
+          <span id="artTag" class="index-tag sans"></span>
+          <span id="artDate"></span>
+          <span id="artRead"></span>
+        </div>
+        <h1 id="artTitle" class="article-title"></h1>
+        <div class="article-divider"></div>
+        <div id="artBody" class="article-body"></div>
+      </article>
+    </div>
+
+    <div id="editorView" class="view">
+      <div class="toolbar">
+        <button id="cancelEditBtn" class="btn-ghost">取消</button>
+        <button id="savePostBtn" class="btn-write">发布文章</button>
+      </div>
+      <div class="studio-panel">
+        <div class="field-group">
+          <label class="field-label" for="adminSecretInput">站长口令（仅站长本人保存一次即可）</label>
+          <input id="adminSecretInput" class="input" type="password" placeholder="输入部署时设置的 ADMIN_SECRET" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="postTitleInput">文章标题</label>
+          <input id="postTitleInput" class="input" type="text" placeholder="写个有画面感的标题…" />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">频道分类</span>
+          <div id="tagPicker" class="tag-picker">
+            <button type="button" class="tag-option active" data-tag="随笔">随笔</button>
+            <button type="button" class="tag-option" data-tag="技术">技术</button>
+            <button type="button" class="tag-option" data-tag="音乐">音乐</button>
+            <button type="button" class="tag-option" data-tag="日常">日常</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="postContentInput">正文（空一行自动分段）</label>
+          <textarea id="postContentInput" class="textarea" placeholder="深夜电台正在录音…"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="postQuoteInput">文末金句（可选）</label>
+          <input id="postQuoteInput" class="input" type="text" placeholder="留空则不显示引用块" />
+        </div>
+
+        <p id="editorStatus" class="status-msg sans"></p>
+      </div>
+    </div>
+
+    <footer class="mono">
+      <span>© 2026 K · 深夜频段</span>
+      <svg width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true">
+        <line x1="0" y1="7" x2="64" y2="7" stroke="currentColor" stroke-opacity="0.35" />
+        <line x1="12" y1="3" x2="12" y2="11" stroke="currentColor" />
+        <line x1="24" y1="5" x2="24" y2="9" stroke="currentColor" />
+        <line x1="36" y1="1" x2="36" y2="13" stroke="var(--accent)" stroke-width="1.5" />
+        <line x1="48" y1="4" x2="48" y2="10" stroke="currentColor" />
+      </svg>
+    </footer>
+  </div>
+
+  <script>
+    let POSTS = [];
+    let currentCat = "全部";
+    let activePostId = null;
+    let editingPostId = null;
+    let selectedTag = "随笔";
+    let deleteArmed = false;
+
+    const SECRET_KEY = "shenye_admin_secret";
+    const homeView = document.getElementById("homeView");
+    const articleView = document.getElementById("articleView");
+    const editorView = document.getElementById("editorView");
+    const listContainer = document.getElementById("listContainer");
+    const tabBtns = document.querySelectorAll(".nav-tabs .tab-btn");
+    const tagButtons = document.querySelectorAll("#tagPicker .tag-option");
+    const deletePostBtn = document.getElementById("deletePostBtn");
+    const savePostBtn = document.getElementById("savePostBtn");
+    const editorStatus = document.getElementById("editorStatus");
+    const adminSecretInput = document.getElementById("adminSecretInput");
+
+    function showView(name) {
+      homeView.classList.toggle("open", name === "home");
+      articleView.classList.toggle("open", name === "article");
+      editorView.classList.toggle("open", name === "editor");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+      if (currentCat === "关于") {
+        listContainer.innerHTML = `
+          <div class="about-box">
+            <h2 style="margin:0 0 12px;font-size:22px;">关于深夜频段</h2>
+            <p class="sans" style="margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.8;">你好，我是 K。这里用来记录深夜的技术折腾、循环的音乐，以及一些安静的日常片段。</p>
+            <p class="sans" style="margin:0;color:var(--muted);font-size:15px;line-height:1.8;">全站运行在独立的云端数据库上，任何设备都能随时打开阅读。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const items = currentCat === "全部"
+        ? POSTS
+        : POSTS.filter(p => p.tag === currentCat);
+
+      if (!items.length) {
+        listContainer.innerHTML = `<div class="empty-tip sans">这个频道还没有文章，点右上角「写文章」录第一期吧～</div>`;
+        return;
+      }
+
+      const [lead, ...rest] = items;
+      const leadHtml = `
+        <button class="lead-story" data-id="${lead.id}">
+          <div class="lead-kicker mono"><span>FEATURED · ${escapeHtml(lead.tag)}</span></div>
+          <h2 class="lead-title">${escapeHtml(lead.title)}</h2>
+          <p class="lead-excerpt">${escapeHtml(lead.excerpt)}</p>
+          <div class="lead-foot mono">
+            <span>${escapeHtml(lead.date)} · ${escapeHtml(lead.read)}</span>
+            <span>READ →</span>
+          </div>
+        </button>
+      `;
+
+      const restHtml = rest.length
+        ? `<div class="index-list">${rest.map((p, idx) => `
+            <button class="index-item" data-id="${p.id}">
+              <span class="index-num mono">${String(idx + 2).padStart(2, "0")}</span>
+              <div>
+                <div class="index-meta mono">
+                  <span class="index-tag sans">${escapeHtml(p.tag)}</span>
+                  <span>${escapeHtml(p.date)}</span>
+                  <span>· ${escapeHtml(p.read)}</span>
+                </div>
+                <h3 class="index-title">${escapeHtml(p.title)}</h3>
+                <p class="index-excerpt">${escapeHtml(p.excerpt)}</p>
+              </div>
+            </button>
+          `).join("")}</div>`
+        : "";
+
+      listContainer.innerHTML = leadHtml + restHtml;
+      listContainer.querySelectorAll("[data-id]").forEach(btn => {
+        btn.addEventListener("click", () => openPost(Number(btn.dataset.id)));
+      });
+    }
+
+    function openPost(id) {
+      const post = POSTS.find(p => p.id === id);
+      if (!post) return;
+      activePostId = id;
+      deleteArmed = false;
+      deletePostBtn.textContent = "删除";
+
+      document.getElementById("artTag").textContent = post.tag;
+      document.getElementById("artDate").textContent = post.date;
+      document.getElementById("artRead").textContent = "· " + post.read;
+      document.getElementById("artTitle").textContent = post.title;
+
+      const paras = String(post.content || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const quoteHtml = post.quote ? `<blockquote>${escapeHtml(post.quote)}</blockquote>` : "";
+      document.getElementById("artBody").innerHTML =
+        paras.map(t => `<p>${escapeHtml(t)}</p>`).join("") + quoteHtml;
+
+      showView("article");
+    }
+
+    function openEditor(post = null) {
+      editingPostId = post ? post.id : null;
+      adminSecretInput.value = localStorage.getItem(SECRET_KEY) || "";
+      document.getElementById("postTitleInput").value = post ? post.title : "";
+      document.getElementById("postContentInput").value = post ? post.content : "";
+      document.getElementById("postQuoteInput").value = post ? (post.quote || "") : "";
+      selectedTag = post ? post.tag : "随笔";
+      tagButtons.forEach(b => b.classList.toggle("active", b.dataset.tag === selectedTag));
+      savePostBtn.textContent = post ? "保存修改" : "发布文章";
+      editorStatus.textContent = "";
+      showView("editor");
+    }
+
+    async function refreshPosts() {
+      try {
+        const res = await fetch("/api/posts");
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.posts)) {
+          POSTS = data.posts;
+          renderList();
+        } else {
+          listContainer.innerHTML = `<div class="empty-tip sans">暂时连接不上数据库，请稍后再试</div>`;
+        }
+      } catch (_) {
+        listContainer.innerHTML = `<div class="empty-tip sans">网络开了个小差，刷新一下试试</div>`;
+      }
+    }
+
+    document.getElementById("newPostBtn").addEventListener("click", () => openEditor(null));
+    document.getElementById("backFromArticleBtn").addEventListener("click", () => showView("home"));
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      if (editingPostId) openPost(editingPostId);
+      else showView("home");
+    });
+
+    document.getElementById("editPostBtn").addEventListener("click", () => {
+      const post = POSTS.find(p => p.id === activePostId);
+      if (post) openEditor(post);
+    });
+
+    deletePostBtn.addEventListener("click", async () => {
+      const secret = localStorage.getItem(SECRET_KEY) || "";
+      if (!secret) {
+        openEditor(POSTS.find(p => p.id === activePostId));
+        editorStatus.textContent = "请先填入站长口令再执行删除操作";
+        return;
+      }
+      if (!deleteArmed) {
+        deleteArmed = true;
+        deletePostBtn.textContent = "确认删除";
+        return;
+      }
+      deletePostBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/posts?id=${activePostId}`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${secret}` }
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          deleteArmed = false;
+          deletePostBtn.textContent = data.error || "删除失败";
+        } else {
+          POSTS = data.posts || [];
+          renderList();
+          showView("home");
+        }
+      } catch (_) {
+        deleteArmed = false;
+        deletePostBtn.textContent = "删除";
+      } finally {
+        deletePostBtn.disabled = false;
+      }
+    });
+
+    savePostBtn.addEventListener("click", async () => {
+      const secret = adminSecretInput.value.trim();
+      const title = document.getElementById("postTitleInput").value.trim();
+      const content = document.getElementById("postContentInput").value.trim();
+      const quote = document.getElementById("postQuoteInput").value.trim();
+
+      if (!secret) {
+        editorStatus.textContent = "请填写站长口令";
+        return;
+      }
+      if (!title || !content) {
+        editorStatus.textContent = "请先填好标题和正文内容哦";
+        return;
+      }
+
+      localStorage.setItem(SECRET_KEY, secret);
+      savePostBtn.disabled = true;
+      editorStatus.textContent = "";
+      try {
+        const url = editingPostId ? `/api/posts?id=${editingPostId}` : "/api/posts";
+        const method = editingPostId ? "PUT" : "POST";
+        const res = await fetch(url, {
+          method,
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${secret}`
+          },
+          body: JSON.stringify({ title, tag: selectedTag, content, quote })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          editorStatus.textContent = data.error || "保存失败，请检查站长口令";
+          return;
+        }
+        POSTS = data.posts || [];
+        renderList();
+        if (editingPostId) openPost(editingPostId);
+        else showView("home");
+      } catch (_) {
+        editorStatus.textContent = "网络开了个小差，请再试一次";
+      } finally {
+        savePostBtn.disabled = false;
+      }
+    });
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderList();
+      });
+    });
+
+    tagButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tagButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTag = btn.dataset.tag;
+      });
+    });
+
+    refreshPosts();
+  </script>
+</body>
+</html>
