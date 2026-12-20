@@ -1,4 +1,4 @@
-const SITE_URL = "https://shenye-fm.pages.dev";
+const SITE_URL = "https://shenye.indevs.in";
 
 export async function onRequest() {
   const body = [

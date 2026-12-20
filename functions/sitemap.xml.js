@@ -1,4 +1,4 @@
-const SITE = "https://shenye-fm.pages.dev";
+const SITE = "https://shenye.indevs.in";
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 export async function onRequestGet({ env }) {

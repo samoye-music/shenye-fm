@@ -1,4 +1,4 @@
-const S="https://shenye-fm.pages.dev";
+const S="https://shenye.indevs.in";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const rfc=d=>{const t=new Date(d+"T00:00:00+08:00");return isNaN(t)?new Date().toUTCString():t.toUTCString()};
 export async function onRequestGet({env}){
