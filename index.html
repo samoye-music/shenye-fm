@@ -241,7 +241,7 @@
     .byline-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
     .article-body { max-width: 740px; }
     .article-body p { margin: 0 0 26px; font-size: 16.8px; line-height: 2.02; letter-spacing: 0.012em; color: var(--ink-soft); }
-    .article-body > p:first-of-type::first-letter { float: left; font-family: var(--display); font-size: 3.35em; line-height: 0.84; padding: 6px 10px 0 0; color: var(--gold-ink); font-weight: 700; }
+    .article-body > p.dropcap::first-letter { float: left; font-family: var(--display); font-size: 3.35em; line-height: 0.84; padding: 6px 10px 0 0; color: var(--gold-ink); font-weight: 700; }
     .article-quote { position: relative; margin: 46px 0 12px; padding: 30px 32px 26px 34px; background: var(--surface); border-left: 2px solid var(--gold); border-radius: 0 2px 2px 0; }
     .article-quote .quote-mark { display: block; height: 24px; font-family: Georgia, "Times New Roman", serif; font-size: 62px; line-height: 0.72; color: var(--gold); opacity: 0.9; margin-bottom: 10px; }
     .article-quote p { margin: 0; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.68; font-weight: 600; letter-spacing: 0.015em; color: var(--ink); }
@@ -376,7 +376,7 @@
       .article-body p { font-size: 16px; line-height: 1.95; }
       .article-quote { margin-top: 36px; padding: 26px 22px 22px 24px; }
       .article-byline { margin-bottom: 34px; padding-bottom: 22px; }
-      .article-body > p:first-of-type::first-letter { font-size: 3em; }
+      .article-body > p.dropcap::first-letter { font-size: 3em; }
       .action-status { margin-left: 0; width: 100%; }
       .reaction-block { padding: 18px; }
       .reaction-row { width: 100%; }
@@ -386,6 +386,11 @@
       .article-nav { gap: 10px; }
       .article-nav-title { font-size: 12.5px; }
       .site-footer { margin-top: 52px; padding-bottom: 32px; }
+    }
+    @media (max-width: 380px) {
+      .nav-link[data-nav="about"] { display: none; }
+      .site-nav { gap: 10px; }
+      .brand-name { font-size: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1020,6 +1025,15 @@
         glow2.addColorStop(1, "rgba(17,18,20,0)");
         ctx.fillStyle = glow2;
         ctx.fillRect(0, 0, W, H);
+
+        // Oversized ghost K watermark for editorial depth
+        ctx.save();
+        ctx.fillStyle = "rgba(200,155,94,0.065)";
+        ctx.font = "700 660px 'Bodoni Moda', 'Times New Roman', Georgia, serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText("K", 1054, 1016);
+        ctx.restore();
 
         // Hairline frame + corner ticks
         ctx.strokeStyle = "rgba(200,155,94,0.55)";
