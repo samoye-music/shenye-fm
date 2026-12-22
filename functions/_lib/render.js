@@ -436,6 +436,7 @@ export function renderArticleHtml({ post, posts, comments, reactionState }) {
     .split(/\n+/)
     .map((s) => s.trim())
     .filter(Boolean);
+  const dropcapFirst = paras.length > 0 && /^[\u3400-\u9fff]/.test(paras[0]);
 
   const rs = reactionState || { counts: {}, total: 0, mine: [] };
   const mine = Array.isArray(rs.mine) ? rs.mine : [];
@@ -512,7 +513,7 @@ export function renderArticleHtml({ post, posts, comments, reactionState }) {
     </header>
 
     <div class="article-body" id="artBody">
-      ${paras.map((t) => `<p>${esc(t)}</p>`).join("\n      ")}
+      ${paras.map((t, i) => `<p${i === 0 && dropcapFirst ? ' class="dropcap"' : ""}>${esc(t)}</p>`).join("\n      ")}
       ${
         p.quote
           ? `<blockquote class="article-quote">
