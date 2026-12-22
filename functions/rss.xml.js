@@ -358,7 +358,7 @@ function renderPage(posts) {
   const feedUrl = `${S}/rss.xml`;
   const siteDesc = "写点代码、音乐，和深夜里值得留下的片段。";
   const items = posts.slice(0, 20).map((p) => {
-    const link = `${S}/?post=${encodeURIComponent(p.id)}`;
+    const link = `${S}/post/${encodeURIComponent(p.id)}`;
     const raw = (p.excerpt ? p.excerpt + "\n\n" : "") + String(p.content || "").replace(/\\n/g, "\n");
     const text = raw.replace(/\s+/g, " ").trim();
     const chars = Array.from(text);
@@ -434,7 +434,7 @@ export async function onRequestGet({ request, env }) {
     }
 
     const items = posts.map((p) => {
-      const l = `${S}/?post=${p.id}`, t = String(p.content || "").replace(/\\n/g, "\n");
+      const l = `${S}/post/${p.id}`, t = String(p.content || "").replace(/\\n/g, "\n");
       return `<item><title>${esc(p.title)}</title><link>${esc(l)}</link><guid isPermaLink="true">${esc(l)}</guid><pubDate>${esc(rfc(p.date))}</pubDate><category>${esc(p.tag)}</category><description>${esc((p.excerpt ? p.excerpt + "\n\n" : "") + t)}</description></item>`;
     }).join("\n");
     const xml = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/rss.xsl"?><rss version="2.0"><channel><title>${esc("深夜频段 · BY K")}</title><link>${S}/</link><description>${esc("写点代码、音乐，和深夜里值得留下的片段。")}</description><language>zh-CN</language><lastBuildDate>${esc(rfc(posts[0] ? posts[0].date : new Date().toISOString().slice(0, 10)))}</lastBuildDate>${items}</channel></rss>`;
