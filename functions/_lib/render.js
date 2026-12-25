@@ -207,17 +207,19 @@ export async function getReactionState(env, postId, ipHash) {
 
 /* --------------------------------- Head --------------------------------- */
 
+export const OG_DEFAULT_IMAGE = `${SITE}/og/default.png`;
+
 function headBase({
   title,
   description,
   canonical,
   ogType = "website",
-  ogImage = `${SITE}/logo.png`,
+  ogImage = OG_DEFAULT_IMAGE,
   ogImageType = "image/png",
-  ogImageWidth = "512",
-  ogImageHeight = "512",
+  ogImageWidth = "1200",
+  ogImageHeight = "630",
   ogImageAlt = SITE_TITLE,
-  twitterCard = "summary",
+  twitterCard = "summary_large_image",
   robots = "index, follow",
   keywords = "深夜频段, 个人博客, K, 技术, 音乐, 随笔, 深夜电台",
   jsonLd = null,
@@ -231,6 +233,7 @@ function headBase({
     `<meta name="robots" content="${esc(robots)}" />`,
     `<link rel="canonical" href="${esc(canonical)}" />`,
     `<meta property="og:type" content="${esc(ogType)}" />`,
+    `<meta property="og:locale" content="zh_CN" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
@@ -243,7 +246,8 @@ function headBase({
     `<meta name="twitter:card" content="${esc(twitterCard)}" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
-    `<meta name="twitter:image" content="${esc(ogImage)}" />`
+    `<meta name="twitter:image" content="${esc(ogImage)}" />`,
+    `<meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
   ];
   if (extra) lines.push(extra);
   if (jsonLd) {
@@ -258,6 +262,9 @@ export function homeHead() {
     description: SITE_DESC,
     canonical: `${SITE}/`,
     ogType: "website",
+    ogImage: OG_DEFAULT_IMAGE,
+    ogImageAlt: `${SITE_TITLE} — ${SITE_DESC}`,
+    twitterCard: "summary_large_image",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Blog",
@@ -265,7 +272,7 @@ export function homeHead() {
       alternateName: SITE_NAME,
       description: SITE_DESC,
       url: `${SITE}/`,
-      image: `${SITE}/logo.png`,
+      image: [OG_DEFAULT_IMAGE, `${SITE}/logo.png`],
       inLanguage: "zh-CN",
       author: { "@type": "Person", name: "K" },
       publisher: { "@type": "Person", name: "K" }
@@ -278,7 +285,7 @@ export function postCanonical(post) {
 }
 
 export function postOgImage(post) {
-  return `${SITE}/api/og?id=${post.id}`;
+  return `${SITE}/og/post-${post.id}.png`;
 }
 
 export function postHead(post) {
@@ -298,7 +305,7 @@ export function postHead(post) {
     canonical,
     ogType: "article",
     ogImage: og,
-    ogImageType: "image/svg+xml",
+    ogImageType: "image/png",
     ogImageWidth: "1200",
     ogImageHeight: "630",
     ogImageAlt: p.title,
@@ -310,7 +317,7 @@ export function postHead(post) {
       "@type": "BlogPosting",
       headline: p.title,
       description: desc,
-      image: [og, `${SITE}/logo.png`],
+      image: [og, OG_DEFAULT_IMAGE, `${SITE}/logo.png`],
       datePublished: p.date,
       dateModified: p.date,
       inLanguage: "zh-CN",
