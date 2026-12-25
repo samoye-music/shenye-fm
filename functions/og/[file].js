@@ -14,6 +14,9 @@ async function fetchAsset(env, request, path) {
   const url = new URL(path, request.url);
   const res = await env.ASSETS.fetch(new Request(url.toString(), { method: "GET" }));
   if (!res.ok) return null;
+  // The Pages SPA fallback answers missing paths with 200 + index.html; only accept real PNG assets.
+  const type = res.headers.get("content-type") || "";
+  if (!/^image\/png/i.test(type)) return null;
   return await res.arrayBuffer();
 }
 
