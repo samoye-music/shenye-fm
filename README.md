@@ -44,5 +44,6 @@
 - **托管**：Cloudflare Pages + Pages Functions
 - **数据**：Cloudflare D1（SQLite）
 - **前端**：单文件 `index.html`（纯静态、无框架）
-- **接口**：`functions/api/posts.js`（文章）、`functions/api/like.js`（点赞）
-- **订阅**：`/rss.xml`（RSS 2.0）、`/sitemap.xml`、`/robots.txt`
+- **接口**：`functions/api/posts.js`（文章）、`functions/api/like.js`（点赞）、`functions/api/reactions.js`（表情）、`functions/api/comments.js`（留言）
+- **订阅与发现**：`/rss.xml`（RSS 2.0）、`/sitemap.xml`、`/robots.txt`、`/llms.txt`（GEO 索引）、`/llms-full.txt`（全文版）
+- **分享封面**：首页与每篇文章的 1200×630 PNG `og:image` —— 静态文件在 `og/`（`default.png`、`post-<id>.png`），由 `functions/og/[file].js` 提供并兜底默认图；新增/修改文章后运行 `python3 scripts/generate_og.py --missing-only` 生成对应 PNG 并推送部署（中文字体位于 `/workspace/assets/fonts`，缺失时脚本会自动下载）。旧版 `/api/og?id=<id>` 仍保留 SVG 输出。
